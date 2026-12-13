@@ -119,7 +119,12 @@ export const useFlashblocks = (websocketUrl: string): State => {
             const textData = await event.data.text()
             let newFlashBlock: Flashblock | undefined;
             if (textData.trim().startsWith("{")) {
-                newFlashBlock = JSON.parse(textData) as Flashblock;
+                try {
+                    newFlashBlock = JSON.parse(textData) as Flashblock;
+                } catch (parseError) {
+                    console.error("Error parsing flashblock JSON", parseError)
+                    return
+                }
             } else {
                 try {
                     const arrayBuffer = await event.data.arrayBuffer()
